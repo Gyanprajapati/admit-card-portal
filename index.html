@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPER EDUCATED CLASS - Admit Card Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #007bff, #00a8ff);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: white;
+      color: #007bff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      color: white;
+    }
+
+    #admitSection {
+      display: none;
+      background: linear-gradient(to right, #e3f2fd, #bbdefb);
+      color: black;
+      flex: 1;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: white;
+      width: 700px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      padding: 30px;
+      margin: 20px auto;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/8c/Seal_of_the_Ministry_of_Education_India.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 180px;
+      background-blend-mode: lighten;
+    }
+
+    .school-head {
+      text-align: center;
+      color: #0d47a1;
+      font-weight: bold;
+    }
+
+    .details {
+      text-align: left;
+      margin: 20px 0;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .search-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 230px;
+    }
+
+    .search-btn {
+      background-color: #0d47a1;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 15px;
+      font-size: 14px;
+      text-align: center;
+      color: #f0f0f0;
+    }
+
+    footer img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid white;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <section id="homeSection">
+    <header>
+      <h1>SUPER EDUCATED CLASS</h1>
+      <p>Welcome to the Official Examination Portal</p>
+      <button onclick="openAdmitPortal()">Open Admit Card Portal</button>
+    </header>
+
+    <footer>
+      <div class="footer-info">
+        <div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Seal_of_the_Ministry_of_Education_India.svg" alt="Logo">
+        </div>
+        <div>SUPER EDUCATED CLASS, SHEKHPUR DAUD, AZAMGARH</div>
+        <div>Contact: +91 9876543210 | Email: supereducatedclass@gmail.com</div>
+        <div>© 2025 Super Educated Class - All Rights Reserved</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ADMIT CARD PAGE -->
+  <section id="admitSection">
+    <h1 style="text-align:center; color:#0d47a1;">SUPER EDUCATED CLASS - Admit Card</h1>
+
+    <div class="search-box">
+      <input type="text" id="name" placeholder="Enter Student Name">
+      <input type="text" id="roll" placeholder="Enter Roll Number">
+      <button class="search-btn" onclick="showAdmitCard()">Search</button>
+    </div>
+
+    <div class="card" id="card" style="display:none;">
+      <div class="school-head">
+        <h2>SUPER EDUCATED CLASS</h2>
+        <h4>Shekhpur Daud, Azamgarh</h4>
+        <hr>
+        <h3>Admit Card - Annual Examination 2025</h3>
+      </div>
+
+      <div class="details">
+        <b>Admit Card ID:</b> <span id="admitId"></span><br>
+        <b>Student Name:</b> <span id="sname"></span><br>
+        <b>Father’s Name:</b> <span id="fname"></span><br>
+        <b>Class:</b> <span id="sclass"></span><br>
+        <b>Roll No:</b> <span id="sroll"></span>
+      </div>
+
+      <table id="subjectTable">
+        <tr><th>Date</th><th>Subject</th></tr>
+        <tr><td>20 November 2025</td><td>Maths</td></tr>
+        <tr><td>21 November 2025</td><td>Science</td></tr>
+        <tr><td>22 November 2025</td><td>English</td></tr>
+        <tr><td>23 November 2025</td><td>Art</td></tr>
+      </table>
+
+      <p style="margin-top:30px; text-align:right;">Teacher Signature: ____________________</p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    </div>
+
+    <footer style="background-color:#e3f2fd; color:black;">
+      © 2025 Super Educated Class | Shekhpur Daud, Azamgarh | Contact: +91 9876543210
+    </footer>
+  </section>
+
+  <script>
+    function openAdmitPortal() {
+      document.getElementById('homeSection').style.display = 'none';
+      document.getElementById('admitSection').style.display = 'block';
+    }
+
+    function goHome() {
+      document.getElementById('admitSection').style.display = 'none';
+      document.getElementById('homeSection').style.display = 'flex';
+    }
+
+    function showAdmitCard() {
+      const name = document.getElementById('name').value.trim();
+      const roll = document.getElementById('roll').value.trim();
+      const sname = document.getElementById('sname');
+      const sroll = document.getElementById('sroll');
+      const admitId = document.getElementById('admitId');
+      const fname = document.getElementById('fname');
+      const sclass = document.getElementById('sclass');
+      const subjectTable = document.getElementById('subjectTable');
+      const card = document.getElementById('card');
+
+      if (!name || !roll) {
+        alert("Please enter both Name and Roll Number!");
+        return;
+      }
+
+      // Sample static data
+      let father = "Rajesh Prajapati";
+      let sclassName = "Class 10th";
+      let id = "SEC" + Math.floor(1000 + Math.random() * 9000);
+
+      sname.textContent = name;
+      sroll.textContent = roll;
+      fname.textContent = father;
+      sclass.textContent = sclassName;
+      admitId.textContent = id;
+
+      const subjects = [
+        { date: "20 November 2025", subject: "Maths" },
+        { date: "21 November 2025", subject: "Science" },
+        { date: "22 November 2025", subject: "English" },
+        { date: "23 November 2025", subject: "Art" }
+      ];
+
+      if (name.toLowerCase() === "suraj prajapati") {
+        subjects[1].subject = "Hindi";
+      }
+
+      subjectTable.innerHTML = "<tr><th>Date</th><th>Subject</th></tr>";
+      subjects.forEach(s => {
+        subjectTable.innerHTML += `<tr><td>${s.date}</td><td>${s.subject}</td></tr>`;
+      });
+
+      card.style.display = "block";
+    }
+  </script>
+</body>
+</html>
+
